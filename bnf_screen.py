@@ -18,8 +18,8 @@ for this stock".
 
 Use it in either of two ways:
   * Multipage app: keep pages/2_BNF_Bounce.py next to your main script.
-  * Tabs or st.navigation: `from bnf_screen import render` and call render()
-    inside your tab or page.
+  * Inside the app's own menu (as nextpicks does): call render(tickers)
+    from a branch of the menu, passing the tickers to screen.
 To add the signal to your own ranking, call bnf_table(tickers) and merge
 its columns on "Ticker".
 """
@@ -197,14 +197,14 @@ def market_tone(prices: dict[str, pd.DataFrame]) -> list[str]:
 
 
 # -------------------------------------------------------------------- UI --
-def render() -> None:
+def render(default_tickers: str | None = None) -> None:
     st.header("BNF bounce screen")
     st.caption("Takashi Kotegawa's 25-day moving-average method: buy extreme drops, "
                "sell on the return to the average, cut losers fast.")
 
     with st.sidebar:
         st.subheader("BNF settings")
-        tickers = st.text_area("Tickers", DEFAULT_TICKERS, height=140, key="bnf_tickers")
+        tickers = st.text_area("Tickers", default_tickers or DEFAULT_TICKERS, height=140, key="bnf_tickers")
         mode_label = st.radio(
             "Threshold type",
             ["Volatility-adjusted (z-score)", "Fixed % (BNF original)"],

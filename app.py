@@ -1047,9 +1047,9 @@ def row_bg_styler(pos_series):
 # ---------------------------------------------------------------------------
 # Navigation
 # ---------------------------------------------------------------------------
-NAV_WATCH, NAV_RADAR, NAV_MARKET, NAV_PUTS, NAV_LOOKUP = (
-    "📊 Watchlist", "🚀 10x Radar", "🎯 Market & Entry", "💰 Options", "🔎 Lookup")
-nav = st.radio("section", [NAV_WATCH, NAV_RADAR, NAV_MARKET, NAV_PUTS, NAV_LOOKUP],
+NAV_WATCH, NAV_RADAR, NAV_MARKET, NAV_PUTS, NAV_LOOKUP, NAV_BNF = (
+    "📊 Watchlist", "🚀 10x Radar", "🎯 Market & Entry", "💰 Options", "🔎 Lookup", "🔄 BNF Bounce")
+nav = st.radio("section", [NAV_WATCH, NAV_RADAR, NAV_MARKET, NAV_PUTS, NAV_LOOKUP, NAV_BNF],
                horizontal=True, key="nav", label_visibility="collapsed")
 
 if nav == NAV_WATCH:
@@ -2508,3 +2508,11 @@ either leg (see **OI**) means wide fills — indexes are the most liquid thing l
 """
                 )
         st.divider()
+
+elif nav == NAV_BNF:
+    # -----------------------------------------------------------------------
+    # 🔄 BNF bounce — Takashi Kotegawa's 25-day moving-average mean reversion,
+    # run on every watchlist ticker by default (editable in the sidebar).
+    # -----------------------------------------------------------------------
+    from bnf_screen import render as render_bnf
+    render_bnf(" ".join(df["Ticker"].dropna().astype(str)))
